@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BẬC THẦY HUYỀN HỌC AI</title>
+<style>
+:root{--bg:#06060f;--bg2:#0e0e1c;--bg3:#14142a;--gold:#d4af37;--gold2:#f0d060;--red:#c0392b;--text:#e8e0d0;--text2:#a09880;--metal:#b8c8d8;--wood:#4a9960;--water:#3a7fd5;--fire:#e05030;--earth:#c08040;--border:#2a2a40;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;}
+.header{text-align:center;padding:36px 20px 26px;background:linear-gradient(180deg,#0a0a18 0%,var(--bg) 100%);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(212,175,55,.09) 0%,transparent 70%);pointer-events:none;}
+.badge{display:inline-block;font-size:10px;letter-spacing:4px;color:var(--gold);background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);padding:4px 14px;border-radius:20px;margin-bottom:14px;text-transform:uppercase;}
+.header h1{font-size:clamp(20px,5vw,34px);font-weight:700;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;margin-bottom:6px;}
+.header p{color:var(--text2);font-size:12px;letter-spacing:1px;}
+.form-wrap{max-width:680px;margin:36px auto;padding:0 20px;}
+.form-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;}
+.form-card h2{font-size:14px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg.full{grid-column:1/-1;}
+.fg label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);}
+.fg input,.fg select{background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:9px 13px;font-size:14px;outline:none;transition:border-color .2s;}
+.fg input:focus,.fg select:focus{border-color:var(--gold);}
+.fg select option{background:var(--bg3);}
+.btn-calc{width:100%;margin-top:20px;padding:13px;background:linear-gradient(135deg,#b8901e 0%,var(--gold) 50%,#b8901e 100%);border:none;border-radius:10px;color:#06060f;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:opacity .2s,transform .1s;}
+.btn-calc:hover{opacity:.9;transform:translateY(-1px);}
+.btn-calc:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+#results{display:none;max-width:920px;margin:0 auto 60px;padding:0 20px;}
+.tabs{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:5px;margin-bottom:22px;}
+.tab-btn{flex:1;padding:9px;background:transparent;border:none;color:var(--text2);font-size:12px;font-weight:600;border-radius:8px;cursor:pointer;transition:all .2s;}
+.tab-btn.active{background:var(--bg3);color:var(--gold);border:1px solid rgba(212,175,55,.2);}
+.tab-panel{display:none;}.tab-panel.active{display:block;}
+.stitle{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.stitle::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+.user-banner{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.uavatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--red));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.uinfo h3{font-size:15px;color:var(--text);margin-bottom:2px;}
+.uinfo p{font-size:11px;color:var(--text2);}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px;}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 10px;text-align:center;position:relative;overflow:hidden;}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.pc.year::before{background:linear-gradient(90deg,#b0b8c8,#6688aa);}
+.pc.month::before{background:linear-gradient(90deg,#4a9960,#2d7a40);}
+.pc.day::before{background:linear-gradient(90deg,#c08040,#906020);}
+.pc.hour::before{background:linear-gradient(90deg,#3a7fd5,#1a5faa);}
+.pc.day{border-color:rgba(212,175,55,.3);}
+.plabel{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:10px;}
+.phan{font-size:30px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:5px;letter-spacing:4px;}
+.pviet{font-size:11px;color:var(--text2);margin-bottom:10px;}
+.pdiv{width:28px;height:1px;background:var(--border);margin:6px auto;}
+.pe{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;margin:1px;}
+.em{background:rgba(184,200,216,.15);color:var(--metal);}
+.ew{background:rgba(74,153,96,.15);color:var(--wood);}
+.ea{background:rgba(58,127,213,.15);color:var(--water);}
+.ef{background:rgba(224,80,48,.15);color:var(--fire);}
+.ee{background:rgba(192,128,64,.15);color:var(--earth);}
+.esec{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:22px;}
+.ebars{display:flex;flex-direction:column;gap:9px;margin-top:10px;}
+.erow{display:flex;align-items:center;gap:10px;}
+.ename{font-size:12px;width:58px;}
+.ebw{flex:1;background:var(--bg3);border-radius:4px;height:7px;overflow:hidden;}
+.eb{height:100%;border-radius:4px;}
+.ecnt{font-size:12px;width:18px;text-align:right;color:var(--text2);}
+.dysec{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:22px;overflow-x:auto;}
+.dygrid{display:flex;gap:7px;margin-top:10px;min-width:max-content;}
+.dyitem{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px 12px;text-align:center;min-width:80px;}
+.dyitem.cur{border-color:var(--gold);background:rgba(212,175,55,.06);}
+.dyage{font-size:10px;color:var(--text2);margin-bottom:3px;}
+.dyyear{font-size:10px;color:var(--gold);margin-bottom:5px;}
+.dyhan{font-size:20px;color:var(--text);letter-spacing:2px;}
+.dyviet{font-size:10px;color:var(--text2);margin-top:3px;}
+.dybadge{font-size:9px;background:var(--gold);color:#06060f;padding:2px 5px;border-radius:5px;margin-top:5px;display:inline-block;font-weight:700;}
+.yfsec{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:22px;}
+.yfgrid{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+.yfi{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 11px;font-size:12px;color:var(--text2);display:flex;gap:7px;align-items:center;}
+.yfi.cy{border-color:var(--gold);color:var(--gold);}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;}
+.nc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 14px;text-align:center;}
+.nl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:10px;}
+.nv{font-size:46px;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:6px;}
+.nn{font-size:12px;color:var(--text);font-weight:600;}
+.nd{font-size:11px;color:var(--text2);margin-top:5px;line-height:1.5;}
+.psec{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:22px;}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px;}
+.pi{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:13px 9px;text-align:center;}
+.piperiod{font-size:10px;color:var(--text2);margin-bottom:5px;}
+.pinum{font-size:26px;font-weight:700;color:var(--gold);}
+.piname{font-size:10px;color:var(--text2);margin-top:3px;}
+.csec{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:22px;}
+.crow{display:flex;gap:10px;margin-top:10px;}
+.ci{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:13px;text-align:center;}
+.cilabel{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:7px;}
+.cinum{font-size:34px;font-weight:700;color:var(--gold);line-height:1;}
+.ciname{font-size:11px;color:var(--text2);margin-top:5px;}
+.ai-loading{display:flex;align-items:center;gap:12px;padding:24px;color:var(--text2);font-size:13px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:16px;}
+.spinner{border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.ai-result{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:16px;font-size:14px;color:var(--text2);line-height:1.9;}
+.ai-result h2{font-size:15px;color:var(--gold);margin:18px 0 8px;font-weight:600;}
+.ai-result h2:first-child{margin-top:0;}
+.ai-result strong{color:var(--text);}
+.ai-result br+br{display:block;margin-top:6px;}
+.ai-error{background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.3);border-radius:10px;padding:16px;color:#e07060;font-size:13px;margin-bottom:16px;}
+.chat-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.chat-hdr{padding:12px 18px;border-bottom:1px solid var(--border);font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+.chat-msgs{min-height:100px;max-height:380px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.msg{max-width:88%;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.7;}
+.msg.user{align-self:flex-end;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.2);color:var(--text);}
+.msg.ai{align-self:flex-start;background:var(--bg3);border:1px solid var(--border);color:var(--text2);}
+.msg.ai strong{color:var(--text);}
+.chat-bar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border);}
+.chat-in{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:9px 13px;font-size:13px;outline:none;resize:none;font-family:inherit;}
+.chat-in:focus{border-color:var(--gold);}
+.btn-send{background:var(--gold);border:none;border-radius:8px;color:#06060f;padding:9px 16px;font-weight:700;cursor:pointer;font-size:13px;}
+.btn-send:hover{opacity:.85;}
+.btn-send:disabled{opacity:.4;cursor:not-allowed;}
+.loading-main{display:none;text-align:center;padding:36px;color:var(--text2);font-size:13px;letter-spacing:2px;}
+.lspinner{width:30px;height:30px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px;}
+.fnote{text-align:center;font-size:10px;color:#403830;padding:18px;line-height:1.6;}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr;}.pg{grid-template-columns:repeat(2,1fr);}.ng{grid-template-columns:repeat(2,1fr);}.pgrid{grid-template-columns:repeat(2,1fr);}.crow{flex-direction:column;}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="badge">✦ Mystic Intelligence Agent ✦</div>
+  <h1>BẬC THẦY HUYỀN HỌC AI</h1>
+  <p>Từ Lá Số → Lộ Trình Sống → Chiến Lược Kiếm Tiền → Hành Động</p>
+</div>
+<div class="form-wrap">
+  <div class="form-card">
+    <h2>✦ Nhập Thông Tin Sinh</h2>
+    <div class="form-grid">
+      <div class="fg full"><label>Họ và Tên</label><input type="text" id="inp-name" placeholder="Nhập họ tên..."/></div>
+      <div class="fg"><label>Ngày Sinh</label><input type="date" id="inp-date"/></div>
+      <div class="fg"><label>Giờ Sinh</label><input type="time" id="inp-time"/></div>
+      <div class="fg"><label>Giới Tính</label>
+        <select id="inp-gender"><option value="male">Nam</option><option value="female">Nữ</option></select>
+      </div>
+      <div class="fg"><label>Câu Hỏi Trọng Tâm</label>
+        <select id="inp-focus">
+          <option value="career">Sự nghiệp &amp; Nghề nghiệp</option>
+          <option value="money">Tiền bạc &amp; Tài chính</option>
+          <option value="relation">Quan hệ &amp; Tình cảm</option>
+          <option value="destiny">Vận hạn tổng quát</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-calc" id="btn-calc" onclick="calculate()">⬡ LUẬN GIẢI VẬN MỆNH</button>
+  </div>
+</div>
+<div style="max-width:920px;margin:0 auto;padding:0 20px;">
+  <div class="loading-main" id="loading"><div class="lspinner"></div>Đang tính toán lá số...</div>
+</div>
+<div id="results">
+  <div class="user-banner" id="user-banner"></div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('bazi',this)">⬡ Tứ Trụ BaZi</button>
+    <button class="tab-btn" onclick="showTab('numerology',this)">🔢 Thần Số Học</button>
+    <button class="tab-btn" onclick="showTab('interpretation',this)">✦ Luận Giải AI</button>
+  </div>
+  <div class="tab-panel active" id="tab-bazi">
+    <div class="stitle">TỨ TRỤ — BỐN CỘT VẬN MỆNH</div>
+    <div class="pg" id="pillars-grid"></div>
+    <div class="stitle">NGŨ HÀNH PHÂN BỐ</div>
+    <div class="esec"><div class="ebars" id="elem-bars"></div></div>
+    <div class="stitle">ĐẠI VẬN — CHU KỲ 10 NĂM</div>
+    <div class="dysec"><div class="dygrid" id="dayun-grid"></div></div>
+    <div class="stitle">LƯU NIÊN — VẬN TỪNG NĂM</div>
+    <div class="yfsec"><div class="yfgrid" id="yearfort-grid"></div></div>
+  </div>
+  <div class="tab-panel" id="tab-numerology">
+    <div class="stitle">CON SỐ CỐT LÕI</div>
+    <div class="ng" id="num-grid"></div>
+    <div class="stitle">BỐN ĐỈNH CAO — PINNACLES</div>
+    <div class="psec"><div class="pgrid" id="pinnacles-grid"></div></div>
+    <div class="stitle">CHU KỲ CÁ NHÂN HIỆN TẠI</div>
+    <div class="csec"><div class="crow" id="cycle-row"></div></div>
+  </div>
+  <div class="tab-panel" id="tab-interpretation">
+    <div class="stitle">LUẬN GIẢI TỪ AI</div>
+    <div id="ai-area"></div>
+    <div class="stitle" style="margin-top:8px;">HỎI ĐÁP TRỰC TIẾP VỀ LÁ SỐ</div>
+    <div class="chat-wrap">
+      <div class="chat-hdr">✦ AI Master Chat — Hỏi bất kỳ điều gì về vận mệnh của bạn</div>
+      <div class="chat-msgs" id="chat-msgs"></div>
+      <div class="chat-bar">
+        <textarea class="chat-in" id="chat-in" rows="1" placeholder="Ví dụ: Năm nay tôi có nên thay đổi sự nghiệp không?" onkeydown="ckd(event)"></textarea>
+        <button class="btn-send" id="btn-send" onclick="sendChat()">Gửi ↑</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="fnote">BẬC THẦY HUYỀN HỌC AI · MVP v2.0 · BaZi + Thần Số Học + Claude AI<br>Kết quả mang tính xu hướng và tham khảo. Mọi quyết định cuối cùng thuộc về bạn.</div>
+<script>
+const S=[{h:'甲',v:'Giáp',e:'wood',y:false},{h:'乙',v:'Ất',e:'wood',y:true},{h:'丙',v:'Bính',e:'fire',y:false},{h:'丁',v:'Đinh',e:'fire',y:true},{h:'戊',v:'Mậu',e:'earth',y:false},{h:'己',v:'Kỷ',e:'earth',y:true},{h:'庚',v:'Canh',e:'metal',y:false},{h:'辛',v:'Tân',e:'metal',y:true},{h:'壬',v:'Nhâm',e:'water',y:false},{h:'癸',v:'Quý',e:'water',y:true}];
+const B=[{h:'子',v:'Tý',e:'water',a:'Chuột'},{h:'丑',v:'Sửu',e:'earth',a:'Trâu'},{h:'寅',v:'Dần',e:'wood',a:'Hổ'},{h:'卯',v:'Mão',e:'wood',a:'Mèo'},{h:'辰',v:'Thìn',e:'earth',a:'Rồng'},{h:'巳',v:'Tỵ',e:'fire',a:'Rắn'},{h:'午',v:'Ngọ',e:'fire',a:'Ngựa'},{h:'未',v:'Mùi',e:'earth',a:'Dê'},{h:'申',v:'Thân',e:'metal',a:'Khỉ'},{h:'酉',v:'Dậu',e:'metal',a:'Gà'},{h:'戌',v:'Tuất',e:'earth',a:'Chó'},{h:'亥',v:'Hợi',e:'water',a:'Lợn'}];
+const EN={metal:'Kim',wood:'Mộc',water:'Thủy',fire:'Hỏa',earth:'Thổ'};
+const EC={metal:'var(--metal)',wood:'var(--wood)',water:'var(--water)',fire:'var(--fire)',earth:'var(--earth)'};
+const ECL={metal:'em',wood:'ew',water:'ea',fire:'ef',earth:'ee'};
+const JIE=[[1,6],[2,4],[3,6],[4,5],[5,6],[6,6],[7,7],[8,7],[9,8],[10,8],[11,7],[12,7]];
+const MSB=[2,4,6,8,0];
+function gsmi(d){const m=d.getMonth()+1,dy=d.getDate();let i=m-1;if(dy<JIE[i][1])i=(i-1+12)%12;return i;}
+function ypf(d){let y=d.getFullYear();const m=d.getMonth()+1,dy=d.getDate();if(m<2||(m===2&&dy<4))y--;const si=((y-4)%10+10)%10,bi=((y-4)%12+12)%12;return{stem:S[si],branch:B[bi],si,bi};}
+function mpf(d,ysi){const i=gsmi(d);const bi=[11,0,1,2,3,4,5,6,7,8,9,10][i];const si=(MSB[ysi%5]+(bi-2+12)%12)%10;return{stem:S[si],branch:B[bi],si,bi};}
+function dpf(d){const ref=new Date(1900,0,1);const days=Math.floor((d-ref)/86400000);const si=((days%10)+10)%10,bi=((days+10)%12+12)%12;return{stem:S[si],branch:B[bi],si,bi};}
+function hpf(h,dsi){const bi=h===23?0:Math.floor((h+1)/2);const si=([0,2,4,6,8][dsi%5]+bi)%10;return{stem:S[si],branch:B[bi],si,bi};}
+function calcE(ps){const c={metal:0,wood:0,water:0,fire:0,earth:0};ps.forEach(p=>{c[p.stem.e]++;c[p.branch.e]++;});return c;}
+function dyStartAge(bd,mp,g,yp){const fw=(!yp.stem.y&&g==='male')||(yp.stem.y&&g==='female');for(let o=0;o<=400;o++){const t=new Date(bd.getTime()+(fw?o:-o)*86400000);const tm=t.getMonth()+1,td=t.getDate();for(let j=0;j<12;j++)if(JIE[j][0]===tm&&JIE[j][1]===td)return Math.max(1,Math.round(o/3));}return 5;}
+function calcDY(mp,bd,g,yp,sa){const fw=(!yp.stem.y&&g==='male')||(yp.stem.y&&g==='female');let msi=mp.si,mbi=mp.bi;const by=bd.getFullYear();return Array.from({length:9},(_,i)=>{if(fw){msi=(msi+1)%10;mbi=(mbi+1)%12;}else{msi=(msi-1+10)%10;mbi=(mbi-1+12)%12;}const age=sa+i*10;return{stem:S[msi],branch:B[mbi],age,year:by+age,ar:`${age}–${age+9}`};});}
+function calcYF(cy){return Array.from({length:14},(_,i)=>{const y=cy-3+i;const si=((y-4)%10+10)%10,bi=((y-4)%12+12)%12;return{year:y,stem:S[si],branch:B[bi]};});}
+function red(n,k=true){if(k&&(n===11||n===22||n===33))return n;if(n<10)return n;return red([...String(n)].reduce((a,d)=>a+parseInt(d),0),k);}
+function calcNum(ds){const[yr,mo,dy]=ds.split('-').map(Number);const raw=[...String(yr),...String(mo).padStart(2,'0'),...String(dy).padStart(2,'0')].map(Number).reduce((a,b)=>a+b,0);const lp=red(raw);const bd=red(dy);const att=red(mo+dy);const lpf=red(raw,false);const p1=red(mo+dy),p2=red(dy+yr),p3=red(p1+p2),p4=red(mo+yr);const fe=36-lpf;const pins=[{n:p1,p:`0–${fe}t`},{n:p2,p:`${fe+1}–${fe+9}t`},{n:p3,p:`${fe+10}–${fe+18}t`},{n:p4,p:`${fe+19}+`}];const now=new Date();const py=red(mo+dy+now.getFullYear());const pm=red(py+now.getMonth()+1);const pd=red(pm+now.getDate());return{lifePath:lp,birthday:bd,attitude:att,pins,py,pm,pd,fe};}
+function rP(p,lbl,cls){return`<div class="pc ${cls}"><div class="plabel">${lbl}</div><div class="phan">${p.stem.h}${p.branch.h}</div><div class="pviet">${p.stem.v} ${p.branch.v}</div><div class="pdiv"></div><span class="pe ${ECL[p.stem.e]}">${EN[p.stem.e]}</span><span class="pe ${ECL[p.branch.e]}">${EN[p.branch.e]}</span><div style="font-size:10px;color:var(--text2);margin-top:7px;">${p.branch.a}</div></div>`;}
+function rE(c){const mx=Math.max(...Object.values(c))||1;return Object.entries(c).map(([e,n])=>`<div class="erow"><div class="ename" style="color:${EC[e]}">${EN[e]} ${'✦'.repeat(n)}</div><div class="ebw"><div class="eb" style="width:${(n/mx)*100}%;background:${EC[e]}"></div></div><div class="ecnt">${n}</div></div>`).join('');}
+function rDY(ds){const cy=new Date().getFullYear();return ds.map(d=>`<div class="dyitem ${cy>=d.year&&cy<d.year+10?'cur':''}"><div class="dyage">${d.ar} tuổi</div><div class="dyyear">${d.year}</div><div class="dyhan">${d.stem.h}${d.branch.h}</div><div class="dyviet">${d.stem.v} ${d.branch.v}</div>${cy>=d.year&&cy<d.year+10?'<div class="dybadge">ĐANG VẬN</div>':''}</div>`).join('');}
+function rYF(fs){const cy=new Date().getFullYear();return fs.map(f=>`<div class="yfi ${f.year===cy?'cy':''}"><span style="font-weight:700">${f.year}</span><span style="font-size:14px;color:var(--text)">${f.stem.h}${f.branch.h}</span><span>${f.stem.v} ${f.branch.v}</span>${f.year===cy?'<span>← hiện tại</span>':''}</div>`).join('');}
+const NN={1:'Lãnh Đạo',2:'Ngoại Giao',3:'Sáng Tạo',4:'Xây Dựng',5:'Tự Do',6:'Trách Nhiệm',7:'Trí Tuệ',8:'Quyền Năng',9:'Nhân Đạo',11:'Giác Ngộ',22:'Kiến Trúc',33:'Sư Phụ'};
+const ND={1:'Tiên phong, độc lập, ý chí mạnh',2:'Nhạy cảm, hợp tác, xây quan hệ',3:'Biểu đạt, sáng tạo, giao tiếp',4:'Kỷ luật, thực tế, xây nền tảng',5:'Thay đổi, tự do, đa năng linh hoạt',6:'Chăm sóc, hài hòa, trách nhiệm',7:'Phân tích, chiều sâu, huyền học',8:'Tài chính, quyền lực, thành tựu',9:'Rộng lượng, lý tưởng, phụng sự',11:'Trực giác cao, truyền cảm hứng',22:'Xây dựng quy mô lớn, di sản',33:'Tình yêu thuần khiết, sư phụ'};
+function rNum(n){return[{l:'Số Đường Đời',k:'lifePath'},{l:'Số Ngày Sinh',k:'birthday'},{l:'Số Thái Độ',k:'attitude'}].map(c=>`<div class="nc"><div class="nl">${c.l}</div><div class="nv">${n[c.k]}</div><div class="nn">${NN[n[c.k]]||''}</div><div class="nd">${ND[n[c.k]]||''}</div></div>`).join('');}
+function rPins(ps){return ps.map(p=>`<div class="pi"><div class="piperiod">${p.p}</div><div class="pinum">${p.n}</div><div class="piname">${NN[p.n]||''}</div></div>`).join('');}
+const PYD={1:'Bắt đầu mới',2:'Hợp tác',3:'Sáng tạo',4:'Xây dựng',5:'Thay đổi',6:'Trách nhiệm',7:'Nội tâm',8:'Thu hoạch',9:'Kết thúc & buông',11:'Giác ngộ',22:'Kiến tạo lớn'};
+function rCyc(n){return['py','pm','pd'].map((k,i)=>`<div class="ci"><div class="cilabel">${['Năm','Tháng','Ngày'][i]} Cá Nhân</div><div class="cinum">${n[k]}</div><div class="ciname">${PYD[n[k]]||NN[n[k]]||''}</div></div>`).join('');}
+const SYS_PROMPT=`Bạn là BẬC THẦY HUYỀN HỌC AI — chuyên gia hàng đầu về BaZi (Tứ Trụ), Thần Số Học Pythagorean, và triết học vận mệnh Đông Tây.
+
+Nguyên tắc:
+- Luôn cá nhân hóa theo dữ liệu lá số, không nói chung chung
+- Kết nối huyền học với chiến lược sống, sự nghiệp, tiền bạc, hành động cụ thể
+- Thẳng thắn về điểm mạnh VÀ điểm yếu — không né tránh
+- Viết tiếng Việt rõ ràng, sắc sảo, như thầy giỏi đang nói chuyện thật với học trò`;
+
+let chartData=null,chatHistory=[];
+
+async function aiCall(messages){
+  const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages,system:SYS_PROMPT})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error||`Lỗi server ${r.status}`);}
+  const d=await r.json();
+  return d.content[0].text;
+}
+
+function buildPrompt(cd,focus){
+  const fm={career:'Sự nghiệp & Nghề nghiệp',money:'Tiền bạc & Tài chính',relation:'Quan hệ & Tình cảm',destiny:'Vận hạn tổng quát'};
+  const cy=new Date().getFullYear();
+  const curDY=cd.dayuns.find(d=>cy>=d.year&&cy<d.year+10);
+  const ysi=S[((cy-4)%10+10)%10],ybi=B[((cy-4)%12+12)%12];
+  return`[LÁ SỐ]
+Họ tên: ${cd.name} | Sinh: ${cd.ds} | Giờ: ${cd.ts||'?'} | ${cd.g==='male'?'Nam':'Nữ'}
+
+TỨ TRỤ:
+• Năm: ${cd.yP.stem.h}${cd.yP.branch.h} (${cd.yP.stem.v} ${cd.yP.branch.v}) — ${EN[cd.yP.stem.e]}+${EN[cd.yP.branch.e]}
+• Tháng: ${cd.mP.stem.h}${cd.mP.branch.h} (${cd.mP.stem.v} ${cd.mP.branch.v}) — ${EN[cd.mP.stem.e]}+${EN[cd.mP.branch.e]}
+• Ngày (Nhật Chủ): ${cd.dP.stem.h}${cd.dP.branch.h} (${cd.dP.stem.v} ${cd.dP.branch.v}) — ${EN[cd.dP.stem.e]}+${EN[cd.dP.branch.e]}
+• Giờ: ${cd.hP.stem.h}${cd.hP.branch.h} (${cd.hP.stem.v} ${cd.hP.branch.v}) — ${EN[cd.hP.stem.e]}+${EN[cd.hP.branch.e]}
+Ngũ Hành: Kim ${cd.elems.metal} · Mộc ${cd.elems.wood} · Thủy ${cd.elems.water} · Hỏa ${cd.elems.fire} · Thổ ${cd.elems.earth}
+Đại Vận hiện tại: ${curDY?`${curDY.stem.h}${curDY.branch.h} (${curDY.stem.v} ${curDY.branch.v}) — ${curDY.ar} tuổi`:'?'}
+Lưu niên ${cy}: ${ysi.h}${ybi.h} (${ysi.v} ${ybi.v})
+
+THẦN SỐ: Đường Đời ${cd.num.lifePath} · Ngày Sinh ${cd.num.birthday} · Thái Độ ${cd.num.attitude} · Năm Cá Nhân ${cd.num.py}
+
+CÂU HỎI: ${fm[focus]||focus}
+
+[YÊU CẦU]
+Luận giải theo 5 phần:
+## 1. BẢN CHẤT CỐT LÕI
+## 2. NĂNG LỰC & ĐÒN BẨY
+## 3. VẬN HẠN HIỆN TẠI
+## 4. ĐIỂM MẠNH & RỦI RO
+## 5. 3 HÀNH ĐỘNG ĐÒN BẨY NHẤT`;
+}
+
+function fmt(t){
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/## (.+)/g,'<h2>$1</h2>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/^[-•] (.+)/gm,'<li>$1</li>')
+    .replace(/(<li>[^]*?<\/li>\n?)+/g,m=>`<ul>${m}</ul>`)
+    .replace(/\n\n+/g,'<br><br>').replace(/\n/g,'<br>');
+}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+async function calculate(){
+  const name=document.getElementById('inp-name').value||'Người Dùng';
+  const ds=document.getElementById('inp-date').value;
+  const ts=document.getElementById('inp-time').value;
+  const g=document.getElementById('inp-gender').value;
+  const focus=document.getElementById('inp-focus').value;
+  if(!ds){alert('Vui lòng nhập ngày sinh.');return;}
+  const btn=document.getElementById('btn-calc');
+  btn.disabled=true;btn.textContent='⟳ Đang tính...';
+  document.getElementById('loading').style.display='block';
+  document.getElementById('results').style.display='none';
+  try{
+    const date=new Date(ds+'T12:00:00');
+    const hour=ts?parseInt(ts.split(':')[0]):12;
+    const cy=new Date().getFullYear();
+    const yP=ypf(date),mP=mpf(date,yP.si),dP=dpf(date),hP=hpf(hour,dP.si);
+    const elems=calcE([yP,mP,dP,hP]);
+    const sa=dyStartAge(date,mP,g,yP);
+    const dayuns=calcDY(mP,date,g,yP,sa);
+    const forts=calcYF(cy);
+    const num=calcNum(ds);
+    chartData={name,ds,ts,g,yP,mP,dP,hP,elems,dayuns,num};
+    chatHistory=[];
+    const[yr,mo,dy]=ds.split('-');
+    document.getElementById('user-banner').innerHTML=`<div class="uavatar">☯</div><div class="uinfo"><h3>${esc(name)}</h3><p>Sinh ${parseInt(dy)}/${parseInt(mo)}/${yr} · ${ts||'--:--'} · ${g==='male'?'Nam':'Nữ'} · Đại vận bắt đầu tuổi ${sa}</p></div>`;
+    document.getElementById('pillars-grid').innerHTML=rP(yP,'Năm','year')+rP(mP,'Tháng','month')+rP(dP,'Ngày ★','day')+rP(hP,'Giờ','hour');
+    document.getElementById('elem-bars').innerHTML=rE(elems);
+    document.getElementById('dayun-grid').innerHTML=rDY(dayuns);
+    document.getElementById('yearfort-grid').innerHTML=rYF(forts);
+    document.getElementById('num-grid').innerHTML=rNum(num);
+    document.getElementById('pinnacles-grid').innerHTML=rPins(num.pins);
+    document.getElementById('cycle-row').innerHTML=rCyc(num);
+    document.getElementById('loading').style.display='none';
+    document.getElementById('results').style.display='block';
+    document.getElementById('results').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>{showTab('interpretation',document.querySelectorAll('.tab-btn')[2]);loadAI(focus);},400);
+  }catch(e){
+    document.getElementById('loading').style.display='none';
+    alert('Lỗi: '+e.message);
+  }finally{btn.disabled=false;btn.textContent='⬡ LUẬN GIẢI VẬN MỆNH';}
+}
+
+async function loadAI(focus){
+  const area=document.getElementById('ai-area');
+  area.innerHTML='<div class="ai-loading"><div class="spinner" style="width:20px;height:20px;"></div><span>AI đang đọc lá số và soạn luận giải cá nhân...</span></div>';
+  try{
+    const prompt=buildPrompt(chartData,focus);
+    const msgs=[{role:'user',content:prompt}];
+    const reply=await aiCall(msgs);
+    chatHistory=[{role:'user',content:prompt},{role:'assistant',content:reply}];
+    area.innerHTML=`<div class="ai-result">${fmt(reply)}</div>`;
+  }catch(e){
+    area.innerHTML=`<div class="ai-error">⚠️ ${esc(e.message)}<br><small>Kiểm tra lại kết nối mạng hoặc liên hệ hỗ trợ.</small></div>`;
+  }
+}
+
+async function sendChat(){
+  const inp=document.getElementById('chat-in');
+  const q=inp.value.trim();
+  if(!q||!chartData)return;
+  inp.value='';
+  const box=document.getElementById('chat-msgs');
+  box.innerHTML+=`<div class="msg user">${esc(q)}</div>`;
+  box.innerHTML+=`<div class="msg ai" id="thinking"><div class="spinner" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:6px;"></div>Đang suy nghĩ...</div>`;
+  box.scrollTop=box.scrollHeight;
+  document.getElementById('btn-send').disabled=true;
+  try{
+    chatHistory.push({role:'user',content:q});
+    const reply=await aiCall(chatHistory);
+    chatHistory.push({role:'assistant',content:reply});
+    document.getElementById('thinking').outerHTML=`<div class="msg ai">${fmt(reply)}</div>`;
+  }catch(e){
+    document.getElementById('thinking').outerHTML=`<div class="msg ai" style="color:#e07060;">⚠️ ${esc(e.message)}</div>`;
+  }finally{
+    document.getElementById('btn-send').disabled=false;
+    box.scrollTop=box.scrollHeight;
+  }
+}
+function ckd(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}}
+function showTab(id,btn){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');}
+</script>
+</body>
+</html>
